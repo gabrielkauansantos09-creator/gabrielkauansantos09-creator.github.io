@@ -1,0 +1,158 @@
+---
+import { servicos } from '../lib/site';
+import Icone from './Icone.astro';
+---
+
+<section class="secao" id="servicos">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Serviços</p>
+      <h2>Conserto de celulares e assistência para tablets</h2>
+      <p>
+        A Descalcell atende celulares e tablets com diagnóstico do aparelho antes do serviço. Tipos
+        de reparo, prazos e valores são confirmados pela loja no orçamento.
+      </p>
+    </div>
+
+    <ul class="servicos">
+      {
+        servicos.itens.map((item, indice) => (
+          <li class="servico" data-reveal style={`--reveal-delay:${indice * 80}ms`}>
+            <div class="servico__interno cartao" data-tilt>
+              <div class="servico__topo">
+                <span class="servico__icone">
+                  <Icone nome={item.icone} tamanho={22} class="icone" />
+                </span>
+                <span class="servico__numero">0{indice + 1}</span>
+              </div>
+
+              <h3>{item.titulo}</h3>
+              <p class="servico__resumo">{item.resumo}</p>
+
+              <ul class="servico__detalhes">
+                {item.detalhes.map((detalhe) => (
+                  <li>
+                    <Icone nome="check" tamanho={14} class="icone servico__check" />
+                    {detalhe}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="nota-ilustrativa">{servicos.nota}</p>
+  </div>
+</section>
+
+<style>
+  .servicos {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    perspective: 1200px;
+  }
+
+  .servico__interno {
+    --rx: 0deg;
+    --ry: 0deg;
+    --ly: 0px;
+
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    height: 100%;
+    padding: 1.5rem 1.4rem 1.6rem;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--ly), 0);
+    transform-style: preserve-3d;
+    transition:
+      transform 420ms var(--ease-out),
+      box-shadow 420ms var(--ease-out),
+      border-color 320ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .servico__interno:hover {
+      --ly: -6px;
+
+      border-color: color-mix(in srgb, var(--azul) 40%, transparent);
+      box-shadow: var(--sombra-2);
+    }
+  }
+
+  .servico__interno:active {
+    --ly: 0px;
+
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.985);
+  }
+
+  .servico__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .servico__icone {
+    display: inline-grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid color-mix(in srgb, var(--azul) 30%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--azul) 7%, transparent);
+    color: var(--azul-escuro);
+    transition: transform var(--dur) var(--ease-spring);
+  }
+
+  .servico__interno:hover .servico__icone {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .servico__numero {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--tinta-suave);
+  }
+
+  .servico h3 {
+    font-size: 1.5rem;
+  }
+
+  .servico__resumo {
+    font-size: 0.94rem;
+    color: var(--tinta-suave);
+  }
+
+  .servico__detalhes {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--linha);
+    font-size: 0.86rem;
+    color: var(--tinta);
+  }
+
+  .servico__detalhes li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .servico__check {
+    color: var(--azul-escuro);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .servico__interno,
+    .servico__interno:active,
+    .servico__interno:hover .servico__icone {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

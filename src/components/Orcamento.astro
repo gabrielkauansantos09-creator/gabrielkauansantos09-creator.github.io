@@ -1,0 +1,265 @@
+---
+import { getWhatsApp, waLink, telefone, telHref } from '../lib/site';
+
+const wa = getWhatsApp();
+const waInicial = waLink('Olá! Vim pelo site da Descalcell e gostaria de um orçamento para o meu aparelho.');
+const aparelhos = ['Celular', 'Tablet'];
+---
+
+<section class="secao secao--gelo" id="orcamento">
+  <div class="container orcamento">
+    <div class="orcamento__texto" data-reveal>
+      <p class="olho">Orçamento</p>
+      <h2>Descreva o problema e peça o orçamento</h2>
+      <p>
+        São três campos. A mensagem vai pronta pelo WhatsApp, com o aparelho e o defeito que você
+        descreveu — a loja responde com o valor e o prazo.
+      </p>
+
+      <ul class="orcamento__lista">
+        <li>
+          <span class="orcamento__marca">01</span>
+          <div>
+            <strong>Qual é o aparelho</strong>
+            <p>Celular ou tablet, com marca e modelo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="orcamento__marca">02</span>
+          <div>
+            <strong>O que está acontecendo</strong>
+            <p>Descreva o defeito do jeito que você percebeu.</p>
+          </div>
+        </li>
+        <li>
+          <span class="orcamento__marca">03</span>
+          <div>
+            <strong>A loja responde</strong>
+            <p>O valor e o prazo são informados pela assistência.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="orcamento__nota">
+        Prefere falar direto? Ligue para <a href={telHref}>{telefone}</a>.
+      </p>
+    </div>
+
+    <div class="orcamento__painel cartao" data-reveal style="--reveal-delay:120ms">
+      {
+        wa && waInicial ? (
+          <form class="form" data-form-orcamento novalidate>
+            <div class="form__topo">
+              <h3>Pedir orçamento</h3>
+              {wa.placeholder && <span class="form__aviso-dev">WhatsApp de teste — pendente</span>}
+            </div>
+
+            <div class="campo">
+              <label for="aparelho">Aparelho</label>
+              <select id="aparelho" name="aparelho" required>
+                <option value="">Selecione</option>
+                {aparelhos.map((aparelho) => (
+                  <option value={aparelho}>{aparelho}</option>
+                ))}
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="modelo">Marca e modelo</label>
+              <input
+                id="modelo"
+                name="modelo"
+                type="text"
+                required
+                autocomplete="off"
+                placeholder="Ex.: Samsung Galaxy A54"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="defeito">O que está acontecendo</label>
+              <textarea
+                id="defeito"
+                name="defeito"
+                rows="4"
+                required
+                placeholder="Tela trincada, não carrega, desliga sozinho..."
+              ></textarea>
+            </div>
+
+            <a class="botao botao--primario botao--largo" href={waInicial} data-enviar-orcamento>
+              Enviar pelo WhatsApp
+            </a>
+            <p class="form__aviso" data-aviso-orcamento aria-live="polite">
+              A mensagem abre no WhatsApp com os dados preenchidos. Se não abrir, ligue para{' '}
+              <a href={telHref}>{telefone}</a>.
+            </p>
+          </form>
+        ) : (
+          <div class="sem-whatsapp">
+            <h3>Peça o orçamento pelo telefone</h3>
+            <p>
+              O WhatsApp da loja ainda não foi cadastrado. Ligue e tenha em mãos o modelo do aparelho
+              e a descrição do defeito.
+            </p>
+            <a class="botao botao--primario botao--largo" href={telHref}>
+              Ligar {telefone}
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .orcamento {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: start;
+  }
+
+  .orcamento__texto {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 46ch;
+  }
+
+  .orcamento__texto p {
+    color: var(--tinta-suave);
+  }
+
+  .orcamento__lista {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.35rem;
+  }
+
+  .orcamento__lista li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .orcamento__marca {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--azul-escuro);
+    padding-top: 0.25rem;
+  }
+
+  .orcamento__lista strong {
+    display: block;
+    font-size: 0.97rem;
+  }
+
+  .orcamento__lista p {
+    font-size: 0.88rem;
+  }
+
+  .orcamento__nota {
+    font-size: 0.88rem;
+  }
+
+  .orcamento__nota a {
+    color: var(--azul-escuro);
+    font-weight: 600;
+  }
+
+  .orcamento__painel {
+    padding: clamp(1.35rem, 1rem + 2vw, 2rem);
+  }
+
+  .form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .form__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .form__aviso-dev {
+    padding: 0.2rem 0.6rem;
+    border: 1px dashed color-mix(in srgb, var(--azul) 60%, transparent);
+    border-radius: var(--raio-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--azul-escuro);
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .campo label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  .campo input,
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--tinta) 20%, transparent);
+    border-radius: var(--raio-s);
+    background: var(--branco);
+    font-size: 0.96rem;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .campo textarea {
+    min-height: 96px;
+    resize: vertical;
+  }
+
+  .campo input:focus-visible,
+  .campo select:focus-visible,
+  .campo textarea:focus-visible {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--azul) 22%, transparent);
+  }
+
+  .campo [aria-invalid='true'] {
+    border-color: var(--azul-escuro);
+  }
+
+  .form__aviso {
+    font-size: 0.8rem;
+    color: var(--tinta-suave);
+  }
+
+  .form__aviso a {
+    color: var(--azul-escuro);
+    font-weight: 600;
+  }
+
+  .sem-whatsapp {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sem-whatsapp p {
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+  }
+
+  @media (min-width: 940px) {
+    .orcamento {
+      grid-template-columns: 1fr 0.9fr;
+    }
+  }
+</style>

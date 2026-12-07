@@ -1,0 +1,45 @@
+{
+  "nome": "Descalcell",
+  "nomeCompleto": "Descalcell Telefonia e Assistência Técnica",
+  "segmento": "Telefonia e assistência técnica",
+  "endereco": {
+    "rua": "Rua Cel. Arthur Whitacker, 671",
+    "bairro": "Jardim Bela Vista",
+    "cidade": "Descalvado",
+    "uf": "SP",
+    "cep": "13690-000",
+    "pais": "BR"
+  },
+  "telefone": {
+    "exibicao": "(19) 3583-5815",
+    "e164": "+551935835815"
+  },
+  "whatsapp": {
+    "numero": null,
+    "mensagemPadrao": "Olá! Vim pelo site da Descalcell e gostaria de um orçamento para o meu aparelho."
+  },
+  "horarios": {
+    "confirmado": false,
+    "fonte": "Google Maps e Solutudo",
+    "faixas": [
+      { "dias": "Segunda a sexta", "abertura": "09:00", "fechamento": "18:00" },
+      { "dias": "Sábado", "abertura": "09:30", "fechamento": "13:00" }
+    ]
+  },
+  "google": {
+    "nota": 4,
+    "avaliacoes": 7,
+    "fonte": "Google",
+    "consultadoEm": null
+  },
+  "redes": {
+    "instagram": null
+  },
+  "dominio": {
+    "url": "https://www.descalcell.com.br",
+    "confirmado": false
+  },
+  "mapa": {
+    "consulta": "Descalcell Telefonia e Assistência Técnica, Rua Coronel Arthur Whitacker, 671 - Jardim Bela Vista, Descalvado - SP"
+  }
+}

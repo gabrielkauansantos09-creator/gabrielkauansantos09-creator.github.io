@@ -1,0 +1,86 @@
+---
+import { processo, telefone } from '../lib/site';
+---
+
+<section class="secao secao--escura" id="processo">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">Como funciona</p>
+      <h2>Do primeiro contato à retirada do aparelho</h2>
+      <p>
+        Quatro passos, sem letra miúda. Prazos, valores e condições de garantia são informados pela
+        loja durante o orçamento.
+      </p>
+    </div>
+
+    <ol class="passos">
+      {
+        processo.itens.map((etapa, indice) => (
+          <li class="passo" data-reveal style={`--reveal-delay:${indice * 90}ms`}>
+            <span class="passo__numero">{String(indice + 1).padStart(2, '0')}</span>
+            <span class="passo__linha" aria-hidden="true" />
+            <h3>{etapa.titulo}</h3>
+            <p>{etapa.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="processo__nota">
+      Para começar, ligue para <a href={`tel:+551935835815`}>{telefone}</a> e descreva o problema do
+      aparelho.
+    </p>
+  </div>
+</section>
+
+<style>
+  .passos {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .passo {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(242 245 248 / 16%);
+  }
+
+  .passo__numero {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--ciano);
+  }
+
+  .passo__linha {
+    width: 1.75rem;
+    height: 1px;
+    background: rgb(242 245 248 / 24%);
+  }
+
+  .passo h3 {
+    font-size: 1.35rem;
+    color: var(--gelo);
+  }
+
+  .passo p {
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--gelo) 72%, transparent);
+  }
+
+  .processo__nota {
+    margin-top: 2.25rem;
+    font-size: 0.9rem;
+    color: color-mix(in srgb, var(--gelo) 72%, transparent);
+  }
+
+  .processo__nota a {
+    color: var(--ciano);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--ciano) 45%, transparent);
+  }
+</style>

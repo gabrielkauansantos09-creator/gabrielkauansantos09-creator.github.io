@@ -1,0 +1,146 @@
+---
+import { Picture } from 'astro:assets';
+import { imagens } from '../lib/imagens';
+
+const fotos = [
+  {
+    imagem: 'tela',
+    alt: 'Mãos usando ventosa e espátula para separar a tela de um celular',
+    legenda: 'Reparo de celular',
+  },
+  {
+    imagem: 'diagnostico',
+    alt: 'Microscópio sobre placa de celular com pinça e ferro de solda ao lado',
+    legenda: 'Diagnóstico de placa',
+  },
+  {
+    imagem: 'bancada',
+    alt: 'Bancada organizada com chaves de precisão, pinças e bandeja de parafusos',
+    legenda: 'Bancada de trabalho',
+  },
+];
+---
+
+<section class="secao" id="bancada">
+  <div class="container">
+    <div class="cabecalho-secao" data-reveal>
+      <p class="olho">A bancada</p>
+      <h2>O aparelho é aberto e avaliado na bancada</h2>
+      <p>
+        Cada atendimento começa pelo diagnóstico. É ele que mostra o que está acontecendo antes de
+        qualquer reparo — e é o que a loja usa para montar o orçamento.
+      </p>
+    </div>
+
+    <ul class="galeria" tabindex="0" aria-label="Fotos ilustrativas da bancada — deslize para ver mais">
+      {
+        fotos.map((foto, indice) => (
+          <li class="galeria__item" data-reveal style={`--reveal-delay:${indice * 90}ms`}>
+            <figure>
+              <div class="galeria__quadro">
+                <Picture
+                  src={imagens[foto.imagem]}
+                  formats={['avif', 'webp']}
+                  widths={[360, 520, 720]}
+                  sizes="(max-width: 700px) 82vw, 30vw"
+                  alt={`${foto.alt} — imagem ilustrativa`}
+                  loading="lazy"
+                  class="galeria__img"
+                />
+              </div>
+              <figcaption>
+                {foto.legenda}
+                <span>Imagem ilustrativa</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .galeria {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+
+  .galeria__item figure {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  .galeria__quadro {
+    overflow: hidden;
+    border-radius: var(--raio-m);
+    background: var(--linha);
+    box-shadow: var(--sombra-1);
+  }
+
+  .galeria__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .galeria__item:hover .galeria__img {
+      transform: scale(1.04);
+    }
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--tinta);
+  }
+
+  figcaption span {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tinta-suave);
+  }
+
+  /* celular: carrossel deslizável */
+  @media (max-width: 700px) {
+    .galeria {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 82%;
+      gap: 0.9rem;
+      margin-inline: -1.25rem;
+      padding: 0.25rem 1.25rem 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+
+    .galeria::-webkit-scrollbar {
+      display: none;
+    }
+
+    .galeria__item {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .galeria__item:hover .galeria__img {
+      transform: none;
+    }
+  }
+</style>

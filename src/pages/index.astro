@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Servicos from '../components/Servicos.astro';
+import Processo from '../components/Processo.astro';
+import Orcamento from '../components/Orcamento.astro';
+import Bancada from '../components/Bancada.astro';
+import Avaliacoes from '../components/Avaliacoes.astro';
+import Sobre from '../components/Sobre.astro';
+import Localizacao from '../components/Localizacao.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import CtaFlutuante from '../components/CtaFlutuante.astro';
+import { isDev, pendenciasAbertas, pendenciasBloqueantes } from '../lib/site';
+
+const titulo = 'Descalcell — Assistência técnica de celulares e tablets em Descalvado';
+const descricao =
+  'Conserto de celulares e assistência para tablets no Jardim Bela Vista, Descalvado. Diagnóstico e orçamento com a loja. Rua Cel. Arthur Whitacker, 671.';
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Header />
+
+  <main id="conteudo">
+    <Hero />
+    <Servicos />
+    <Processo />
+    <Orcamento />
+    <Bancada />
+    <Avaliacoes />
+    <Sobre />
+    <Localizacao />
+    <Faq />
+  </main>
+
+  <CtaFlutuante />
+  <Footer />
+
+  {
+    isDev && (
+      <aside class="aviso-dev" role="status">
+        <strong>Prévia de desenvolvimento</strong>
+        <p>
+          {pendenciasBloqueantes.length} pendências bloqueiam a publicação ({pendenciasAbertas.length}{' '}
+          abertas no total). Rode <code>npm run check:publish</code>.
+        </p>
+      </aside>
+    )
+  }
+</Base>
+
+<style>
+  .aviso-dev {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    max-width: 18rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px dashed var(--azul);
+    border-radius: var(--raio-s);
+    background: rgb(255 255 255 / 95%);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--tinta);
+    box-shadow: var(--sombra-1);
+  }
+
+  .aviso-dev strong {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--azul-escuro);
+  }
+
+  .aviso-dev code {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 939px) {
+    .aviso-dev {
+      bottom: 4.75rem;
+      max-width: 12rem;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/ui';
+</script>

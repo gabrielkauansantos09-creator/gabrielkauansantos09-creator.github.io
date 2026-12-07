@@ -1,0 +1,26 @@
+{
+  "nota": "Tipos de reparo, prazos e valores são informados pela loja no orçamento.",
+  "itens": [
+    {
+      "id": "celulares",
+      "titulo": "Conserto de celulares",
+      "resumo": "Reparo de celulares com diagnóstico do aparelho antes do serviço.",
+      "detalhes": ["Reparos em celulares", "Avaliação do aparelho"],
+      "icone": "celular"
+    },
+    {
+      "id": "tablets",
+      "titulo": "Assistência para tablets",
+      "resumo": "Atendimento de assistência técnica para tablets.",
+      "detalhes": ["Reparos em tablets", "Avaliação do aparelho"],
+      "icone": "tablet"
+    },
+    {
+      "id": "diagnostico",
+      "titulo": "Diagnóstico",
+      "resumo": "Avaliação do aparelho para identificar o problema antes de autorizar o reparo.",
+      "detalhes": ["Avaliação técnica", "Orientação sobre o serviço"],
+      "icone": "diagnostico"
+    }
+  ]
+}

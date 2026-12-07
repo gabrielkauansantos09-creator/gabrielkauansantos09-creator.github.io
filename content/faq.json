@@ -1,0 +1,28 @@
+{
+  "itens": [
+    {
+      "pergunta": "Qual é o horário de funcionamento?",
+      "resposta": "Segunda a sexta, das 9h às 18h; sábado, das 9h30 às 13h. Esse horário é o informado em diretório público — confirme pelo telefone (19) 3583-5815 antes de ir."
+    },
+    {
+      "pergunta": "Onde fica a Descalcell?",
+      "resposta": "Rua Cel. Arthur Whitacker, 671 — Jardim Bela Vista, Descalvado–SP, CEP 13690-000."
+    },
+    {
+      "pergunta": "Vocês consertam tablets?",
+      "resposta": "Sim. A assistência atende celulares e tablets."
+    },
+    {
+      "pergunta": "Quanto custa o reparo?",
+      "resposta": "O valor depende do diagnóstico do aparelho. Fale com a loja pelo telefone (19) 3583-5815 para receber o orçamento."
+    },
+    {
+      "pergunta": "Preciso agendar o atendimento?",
+      "resposta": "Não há informação de agendamento. Ligue antes para confirmar o atendimento do dia."
+    },
+    {
+      "pergunta": "O serviço tem garantia?",
+      "resposta": "As condições de garantia não foram confirmadas pela loja. Pergunte no momento do orçamento."
+    }
+  ]
+}

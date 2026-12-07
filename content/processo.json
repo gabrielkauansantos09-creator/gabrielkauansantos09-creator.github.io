@@ -1,0 +1,20 @@
+{
+  "itens": [
+    {
+      "titulo": "Fale com a loja",
+      "texto": "Ligue e descreva o que está acontecendo com o aparelho."
+    },
+    {
+      "titulo": "Diagnóstico",
+      "texto": "A loja avalia o celular ou tablet para identificar o defeito."
+    },
+    {
+      "titulo": "Orçamento",
+      "texto": "A loja informa o valor e você decide se autoriza o reparo."
+    },
+    {
+      "titulo": "Retirada",
+      "texto": "Combine a retirada no balcão, na Rua Cel. Arthur Whitacker, 671."
+    }
+  ]
+}
