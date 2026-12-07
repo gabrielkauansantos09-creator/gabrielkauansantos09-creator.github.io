@@ -5,7 +5,9 @@ import sitemap from '@astrojs/sitemap';
 // Na prévia do GitHub Pages o workflow passa PAGES_SITE e PAGES_BASE;
 // sem essas variáveis o build usa o domínio definitivo.
 const site = process.env.PAGES_SITE ?? 'https://www.descalcell.com.br';
-const base = process.env.PAGES_BASE ?? '/';
+const baseBruto = process.env.PAGES_BASE ?? '/';
+// BASE_URL é usado direto em favicon/og, então precisa terminar com barra.
+const base = baseBruto.endsWith('/') ? baseBruto : `${baseBruto}/`;
 
 export default defineConfig({
   site,
